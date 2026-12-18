@@ -4,7 +4,7 @@ Personal academic website for Ruijie Xu, focused on **data generation for embodi
 
 **Website:** <https://xujay11111.github.io>
 
-The site uses Jekyll and the pluginized al-folio v1 theme. GitHub Actions builds the site and publishes it to GitHub Pages.
+The site uses Jekyll and the pluginized al-folio v1 theme. The **Deploy site** workflow publishes site changes from `main` directly to GitHub Pages. Keep **Settings → Pages → Source** set to **GitHub Actions**, not a `gh-pages` branch.
 
 ## Editing the site
 
