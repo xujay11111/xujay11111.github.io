@@ -8,7 +8,7 @@ cv:
 
   social_networks:
     - network: GitHub
-      username: XUJay111
+      username: xujay11111
     - network: Google Scholar
       username: 29hnWtIAAAAJ
 
@@ -74,9 +74,52 @@ cv:
 
     Academic Service:
       - label: Journal Reviewer
-        details: Invited reviewer for The Visual Computer and npj Heritage Science (2026).
+        details: Reviewed for Scientific Reports and the Journal of King Saud University Computer and Information Sciences. Invited to review for The Visual Computer and npj Heritage Science (2026).
 
     Publications:
+      - title: "MUSE: Agentic 3D Scene Authoring via Memory-Grounded Incremental Requirement Satisfaction"
+        authors:
+          - Ruijie Xu
+          - Xinnan Zhu
+          - Jiayu Ying
+          - Xiongbin Wu
+          - Daoguo Dong
+          - Yuzhou Ji
+          - Xin Tan
+        publisher: ICLR 2027 (accepted)
+        releaseDate: 2027
+        url: https://arxiv.org/abs/2606.14168
+
+      - title: "JointEdit3D: Feed-Forward 3D Scene Editing in a Unified Latent Space"
+        authors:
+          - Xinnan Zhu
+          - Ruijie Xu
+          - Jiayu Ying
+          - Daoguo Dong
+          - Jiachen Xu
+          - Yuan Xie
+          - Xin Tan
+        publisher: ICLR 2027 (accepted)
+        releaseDate: 2027
+        url: https://arxiv.org/abs/2606.13345
+
+      - title: "GROW: Aligning GRPO with State-Action Modeling for Open-World VLM Agents"
+        authors:
+          - Xiongbin Wu
+          - Zhihao Luo
+          - Shanzhe Lei
+          - Lechao Zhang
+          - Ruijie Xu
+          - Jie Yang
+          - Zhonglong Zheng
+          - Yuanjie Zheng
+          - Xuhong Wang
+          - Xin Tan
+          - Wei Liu
+        publisher: ICLR 2027 (accepted)
+        releaseDate: 2027
+        url: https://arxiv.org/abs/2605.20246
+
       - title: "Exemplar2VQA: A Scalable Exemplar-Driven Visual Question Answering Generation Framework via Multi-Agent Coding"
         authors:
           - Jiayu Ying
@@ -90,31 +133,6 @@ cv:
         releaseDate: 2026
         url: https://arxiv.org/abs/2609.37655
 
-      - title: "MUSE: Agentic 3D Scene Authoring via Memory-Grounded Incremental Requirement Satisfaction"
-        authors:
-          - Ruijie Xu
-          - Xinnan Zhu
-          - Jiayu Ying
-          - Daoguo Dong
-          - Yuzhou Ji
-          - Xin Tan
-        publisher: arXiv preprint arXiv:2606.14168
-        releaseDate: 2026
-        url: https://arxiv.org/abs/2606.14168
-
-      - title: "JointEdit3D: Feed-Forward 3D Scene Editing in a Unified Latent Space"
-        authors:
-          - Xinnan Zhu
-          - Ruijie Xu
-          - Jiayu Ying
-          - Daoguo Dong
-          - Jiachen Xu
-          - Yuan Xie
-          - Xin Tan
-        publisher: arXiv preprint arXiv:2606.13345
-        releaseDate: 2026
-        url: https://arxiv.org/abs/2606.13345
-
       - title: "TSHA: A Benchmark for Visual Language Models in Trustworthy Safety Hazard Assessment Scenarios"
         authors:
           - Qiucheng Yu
@@ -122,7 +140,7 @@ cv:
           - Mingang Chen
           - Jianfeng Dong
           - Xin Tan
-        publisher: arXiv preprint arXiv:2603.29759
+        publisher: arXiv preprint 2603.29759 (major revision at IEEE Transactions on Image Processing, TIP)
         releaseDate: 2026
         url: https://arxiv.org/abs/2603.29759
 
@@ -139,11 +157,15 @@ cv:
     Projects:
       - name: MUSE
         summary: Memory-grounded multi-agent authoring of controllable 3D scenes, with AuthorBench for evaluating requirement satisfaction and preservation.
-        url: https://xujay111.github.io/muse_githubio/
+        url: https://xujay11111.github.io/projects/muse/
 
       - name: JointEdit3D
         summary: Reference-guided 3D scene editing with SceneEdit3D-15K paired data and SceneEdit3D-Bench for evaluation.
         url: https://xinnan-zhu.github.io/JointEdit3D-Page/
+
+      - name: GROW
+        summary: Training open-world vision-language agents with GRPO on individual state-action pairs.
+        url: https://xujay11111.github.io/projects/grow/
 
       - name: Exemplar2VQA
         summary: Scalable spatial question-answer generation in simulated environments via multi-agent coding. Accepted to NeurIPS 2026.
@@ -155,7 +177,7 @@ cv:
 
       - name: awesome-ai2-thor
         summary: Curated resources for AI2-THOR and embodied AI research.
-        url: https://github.com/XUJay111/awesome-ai2-thor
+        url: https://xujay11111.github.io/projects/awesome-ai2-thor/
         highlights:
           - AI2-THOR resources
           - Embodied AI papers and tools

@@ -2,7 +2,7 @@
 
 Personal academic website for Ruijie Xu, focused on **data generation for embodied AI**: controllable 3D scenes, simulation-based multimodal data, and safety-oriented benchmarks.
 
-**Website:** <https://XUJay111.github.io>
+**Website:** <https://xujay11111.github.io>
 
 The site uses Jekyll and the pluginized al-folio v1 theme. GitHub Actions builds the site and publishes it to GitHub Pages.
 

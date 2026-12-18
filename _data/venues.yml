@@ -12,6 +12,10 @@
   url: https://arxiv.org/
   color: "#b31b1b"
 
+"ICLR":
+  url: https://iclr.cc/Conferences/2027
+  color: "#24558a"
+
 "NeurIPS":
   url: https://neurips.cc/Conferences/2026
   color: "#684b9f"

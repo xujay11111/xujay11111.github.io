@@ -4,7 +4,7 @@ title: Exemplar2VQA
 permalink: /projects/exemplar2vqa/
 description: Exemplar-driven spatial question-answer data generation via multi-agent coding.
 img: assets/img/publication_preview/exemplar2vqa.png
-importance: 3
+importance: 4
 category: research
 ---
 

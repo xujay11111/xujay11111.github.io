@@ -1,5 +1,5 @@
 github_users:
-  - XUJay111
+  - xujay11111
 
 repo_description_lines_max: 2
 show_stats: false
@@ -7,7 +7,6 @@ show_stats: false
 github_repos:
   - yingjiayu12/Exemplar2VQA
   - xinnan-zhu/JointEdit3D
-  - XUJay111/awesome-ai2-thor
 
 repository_details:
   yingjiayu12/Exemplar2VQA:
@@ -22,14 +21,7 @@ repository_details:
     title: JointEdit3D
     relationship: Research collaboration
     description: Reference-guided 3D scene editing with paired RGB-geometry data and an evaluation benchmark.
-    release: SceneEdit3D-15K is available. The repository currently hosts project and dataset information; inference and training code are planned for release upon paper acceptance.
+    release: SceneEdit3D-15K is available. See the repository for implementation and model updates.
     paper_key: zhu2026jointedit3d
     project: /projects/jointedit3d/
     dataset: https://huggingface.co/datasets/koalaccc/SceneEdit3D-15K
-
-  XUJay111/awesome-ai2-thor:
-    title: awesome-ai2-thor
-    relationship: Maintained by me
-    description: Curated papers, benchmarks, datasets, simulators, and tools for research with AI2-THOR and related embodied AI environments.
-    release: Public resource collection.
-    project: /projects/awesome-ai2-thor/

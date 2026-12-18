@@ -2,7 +2,7 @@
 layout: page
 title: projects
 permalink: /projects/
-description: controllable 3D scenes, multimodal data generation, and evaluation benchmarks
+description: controllable 3D scenes, multimodal data, and vision-language agents
 nav: true
 nav_order: 3
 display_categories: []
@@ -11,7 +11,7 @@ horizontal: false
 
 <!-- pages/projects.md -->
 
-My projects explore how to build scenes, generate grounded multimodal data, and construct benchmarks for embodied AI. For public repositories and release details, visit [Open Source]({{ '/repositories/' | relative_url }}).
+My projects explore how to build 3D scenes, generate multimodal data, and train and evaluate vision-language agents. For public repositories and release details, visit [Open Source]({{ '/repositories/' | relative_url }}).
 
 <div class="projects">
 {% if site.enable_project_categories and page.display_categories %}

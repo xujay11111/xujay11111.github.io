@@ -28,11 +28,15 @@ Research overviews live in `_projects/`. Use explicit `/projects/<slug>/` permal
 
 Maintain repository order in `_data/repositories.yml` under `github_repos`, with matching metadata in `repository_details`. Each entry should explain its purpose, relationship to the site owner, and current release status. The Open Source page renders text and links without depending on third-party image services. Optional statistics can be enabled with `show_stats`.
 
-The JointEdit3D [public README](https://github.com/xinnan-zhu/JointEdit3D) currently announces SceneEdit3D-15K and schedules implementation release for paper acceptance. Do not describe inference or training code as released until this changes.
+Keep the original MUSE and JointEdit3D bibliography keys so existing publication links keep working. Their conference year is independent of the preprint year. Do not infer a code release from paper acceptance.
+
+Use the local MUSE and awesome-ai2-thor project overviews until their standalone public sites are available. Do not link anonymous submission materials from the personal site.
 
 Keep repository links in project page bodies. The current theme's project card already wraps the card in a link; adding a `github` frontmatter link produces nested anchors in that theme version.
 
 ## Images and template resources
+
+`assets/img/publication_preview/grow.png` is Figure 2 from [Wu et al., GROW, arXiv:2605.20246v2](https://arxiv.org/abs/2605.20246v2). The project page credits the preprint; the publication list uses the author-supplied conference author order.
 
 `assets/img/publication_preview/exemplar2vqa.png` is the QA-generation pipeline figure from the [Exemplar2VQA repository](https://github.com/yingjiayu12/Exemplar2VQA/blob/main/docs/assets/pipeline_track2.png), by Jiayu Ying and collaborators, reused under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribution also appears on the project's page.
 

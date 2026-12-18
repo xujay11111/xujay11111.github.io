@@ -28,8 +28,8 @@ latest_posts:
 
 I am **Ruijie Xu**, a Ph.D. student at **East China Normal University**, advised by [Prof. Xin Tan](https://tanxincs.github.io/) in the [DMCV Lab](https://dmcv-ecnu.github.io/). I am also a research intern at the **Safe and Trustworthy AI Center**, [Shanghai AI Laboratory](https://www.shlab.org.cn/).
 
-My research focuses on **data generation for embodied AI**. I study how to create diverse, controllable, and scalable data—from editable 3D scenes to spatial question-answer pairs and safety-oriented benchmarks—for training and evaluating models that understand the physical world. My recent work spans **3D scene authoring and editing**, **simulation-based multimodal data generation**, and **benchmark construction**.
+My research focuses on **data generation for embodied AI**. I build editable 3D scenes, generate spatial question-answer pairs in simulation, and design benchmarks to evaluate how vision-language models understand physical environments. I also study how reinforcement learning can help vision-language agents act in open worlds.
 
-I received my B.Sc. in **Computer Science and Technology** from **Chongqing University** in 2026. I also maintain [awesome-ai2-thor](https://github.com/XUJay111/awesome-ai2-thor), a curated collection of resources for embodied AI research.
+I received my B.Sc. in **Computer Science and Technology** from **Chongqing University** in 2026. I also curated [awesome-ai2-thor]({{ '/projects/awesome-ai2-thor/' | relative_url }}), a collection of resources for embodied AI research.
 
 Explore my [research projects]({{ '/projects/' | relative_url }}) and [open-source work]({{ '/repositories/' | relative_url }}). I welcome collaborations on embodied data generation and simulation.

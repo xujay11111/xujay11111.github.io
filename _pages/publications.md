@@ -9,7 +9,7 @@ nav_order: 2
 
 <!-- _pages/publications.md -->
 
-Accepted and published papers list their venue and CCF classification. Preprints are marked **arXiv**. Each entry includes a short overview; use **Abs** for the full abstract and **Code** for the associated public repository, where available.
+Preprints are marked **arXiv**. PDF links may point to earlier preprints whose author lists differ from the accepted versions.
 
 <!-- Bibsearch Feature -->
 

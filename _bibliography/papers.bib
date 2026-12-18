@@ -1,6 +1,57 @@
 ---
 ---
 
+@inproceedings{xu2026muse,
+  abbr = {ICLR},
+  title = {MUSE: Agentic 3D Scene Authoring via Memory-Grounded Incremental Requirement Satisfaction},
+  author = {Xu, Ruijie and Zhu, Xinnan and Ying, Jiayu and Wu, Xiongbin and Dong, Daoguo and Ji, Yuzhou and Tan, Xin},
+  abstract = {Text-driven 3D scene generation is promising for digital content creation, embodied AI simulation, and interactive design, yet practical workflows require refining existing scenes while preserving non-target content. MUSE formulates controllable 3D scene authoring as incremental requirement satisfaction and introduces a memory-grounded multi-agent framework with an Architect, Sculptor, and Inspector. It also introduces AuthorBench for requirement-level controllability and preservation-aware editing.},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  arxiv = {2606.14168},
+  pdf = {https://arxiv.org/pdf/2606.14168},
+  website = {/projects/muse/},
+  preview = {muse.png},
+  bibtex_show = {true},
+  additional_info = {&nbsp;· **Accepted**},
+  note = {MUSE edits 3D scenes one instruction at a time while preserving earlier requirements. AuthorBench measures how well the edits satisfy both goals.<br>Ruijie Xu and Xinnan Zhu contributed equally. Corresponding author: Xin Tan.},
+  selected = {true}
+}
+
+@inproceedings{zhu2026jointedit3d,
+  abbr = {ICLR},
+  title = {JointEdit3D: Feed-Forward 3D Scene Editing in a Unified Latent Space},
+  author = {Zhu, Xinnan and Xu, Ruijie and Ying, Jiayu and Dong, Daoguo and Xu, Jiachen and Xie, Yuan and Tan, Xin},
+  abstract = {JointEdit3D performs feed-forward 3D scene editing in a unified RGB-geometry latent space. It uses asymmetric latent inpainting and a SceneAnchor Branch to propagate an edit from one reference frame while preserving source-scene structure. The work also introduces the SceneEdit3D-15K paired dataset and the SceneEdit3D-Bench evaluation benchmark.},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  arxiv = {2606.13345},
+  pdf = {https://arxiv.org/pdf/2606.13345},
+  website = {https://xinnan-zhu.github.io/JointEdit3D-Page/},
+  code = {https://github.com/xinnan-zhu/JointEdit3D},
+  preview = {jointedit3d.png},
+  bibtex_show = {true},
+  additional_info = {&nbsp;· **Accepted**},
+  note = {JointEdit3D propagates a single reference edit across views and updates the 3D geometry while preserving the rest of the scene.<br>Xinnan Zhu and Ruijie Xu contributed equally. Corresponding author: Xin Tan.},
+  selected = {true}
+}
+
+@inproceedings{wu2027grow,
+  abbr = {ICLR},
+  title = {GROW: Aligning GRPO with State-Action Modeling for Open-World VLM Agents},
+  author = {Wu, Xiongbin and Luo, Zhihao and Lei, Shanzhe and Zhang, Lechao and Xu, Ruijie and Yang, Jie and Zheng, Zhonglong and Zheng, Yuanjie and Wang, Xuhong and Tan, Xin and Liu, Wei},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  arxiv = {2605.20246},
+  pdf = {https://arxiv.org/pdf/2605.20246},
+  website = {/projects/grow/},
+  preview = {grow.png},
+  bibtex_show = {true},
+  additional_info = {&nbsp;· **Accepted**},
+  note = {GROW breaks long interactions into state-action pairs so that vision-language agents can learn from individual decisions in open worlds.<br>Corresponding author: Xin Tan.},
+  selected = {true}
+}
+
 @inproceedings{ying2026exemplar2vqa,
   abbr = {NeurIPS},
   title = {{Exemplar2VQA}: A Scalable Exemplar-Driven Visual Question Answering Generation Framework via Multi-Agent Coding},
@@ -17,39 +68,6 @@
   selected = {true}
 }
 
-@article{xu2026muse,
-  abbr = {arXiv},
-  title = {MUSE: Agentic 3D Scene Authoring via Memory-Grounded Incremental Requirement Satisfaction},
-  author = {Xu, Ruijie and Zhu, Xinnan and Ying, Jiayu and Dong, Daoguo and Ji, Yuzhou and Tan, Xin},
-  abstract = {Text-driven 3D scene generation is promising for digital content creation, embodied AI simulation, and interactive design, yet practical workflows require refining existing scenes while preserving non-target content. MUSE formulates controllable 3D scene authoring as incremental requirement satisfaction and introduces a memory-grounded multi-agent framework with an Architect, Sculptor, and Inspector. It also introduces AuthorBench for requirement-level controllability and preservation-aware editing.},
-  journal = {arXiv preprint arXiv:2606.14168},
-  year = {2026},
-  arxiv = {2606.14168},
-  website = {https://xujay111.github.io/muse_githubio/},
-  preview = {muse.png},
-  bibtex_show = {true},
-  additional_info = {&nbsp;· Ruijie Xu and Xinnan Zhu contributed equally},
-  note = {Enables controllable 3D scene authoring through memory-grounded multi-agent collaboration, satisfying new requirements while preserving existing scene content. Includes AuthorBench for evaluating controllability and preservation.},
-  selected = {true}
-}
-
-@article{zhu2026jointedit3d,
-  abbr = {arXiv},
-  title = {JointEdit3D: Feed-Forward 3D Scene Editing in a Unified Latent Space},
-  author = {Zhu, Xinnan and Xu, Ruijie and Ying, Jiayu and Dong, Daoguo and Xu, Jiachen and Xie, Yuan and Tan, Xin},
-  abstract = {JointEdit3D performs feed-forward 3D scene editing in a unified RGB-geometry latent space. It uses asymmetric latent inpainting and a SceneAnchor Branch to propagate an edit from one reference frame while preserving source-scene structure. The work also introduces the SceneEdit3D-15K paired dataset and the SceneEdit3D-Bench evaluation benchmark.},
-  journal = {arXiv preprint arXiv:2606.13345},
-  year = {2026},
-  arxiv = {2606.13345},
-  website = {https://xinnan-zhu.github.io/JointEdit3D-Page/},
-  code = {https://github.com/xinnan-zhu/JointEdit3D},
-  preview = {jointedit3d.png},
-  bibtex_show = {true},
-  additional_info = {&nbsp;· Xinnan Zhu and Ruijie Xu contributed equally},
-  note = {Edits 3D scenes in a unified RGB-geometry latent space, with SceneEdit3D-15K paired data and SceneEdit3D-Bench for evaluation. The repository hosts project and dataset information; implementation release is pending.},
-  selected = {true}
-}
-
 @article{yu2026tsha,
   abbr = {arXiv},
   title = {TSHA: A Benchmark for Visual Language Models in Trustworthy Safety Hazard Assessment Scenarios},
@@ -60,8 +78,9 @@
   arxiv = {2603.29759},
   preview = {tsha.png},
   bibtex_show = {true},
+  additional_info = {&nbsp;· **Major revision** at IEEE Transactions on Image Processing (TIP)},
   note = {Benchmarks vision-language models on indoor safety hazard assessment using image, video, and panoramic question-answer data, covering 12 hazard groups and 64 fine-grained hazard types.},
-  selected = {true}
+  selected = {false}
 }
 
 @article{xu2025oshsplat,
@@ -79,5 +98,5 @@
   bibtex_show = {true},
   additional_info = {&nbsp;· **Published · [CCF-C](https://www.ccf.org.cn/Academic_Evaluation/CGAndMT/)**},
   note = {Builds compact 3D language fields for open-vocabulary scene understanding through semantic feature learning and query-specific hyperplane optimization.},
-  selected = {true}
+  selected = {false}
 }
