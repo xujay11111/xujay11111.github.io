@@ -1,22 +1,62 @@
 const { test, expect } = require("@playwright/test");
 const { preparePage, stabilizeVisuals } = require("./helpers");
 
-test("featured research switches projects and compares the illustrated scene", async ({ page }) => {
+test("featured research switches all six illustrations and preserves the chosen step", async ({ page }) => {
   await preparePage(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/al-folio/");
   const spotlight = page.getByRole("region", { name: "Featured research" });
-  const scene = spotlight.getByRole("group", { name: "Illustrated scene edit" });
+  const scene = spotlight.getByRole("group", { name: "MUSE illustration" });
   await expect(scene.getByRole("img")).toHaveAttribute("src", "/al-folio/assets/home/room-after.webp");
   await scene.getByText("Before", { exact: true }).click();
   await expect(scene.getByRole("img")).toHaveAttribute("src", "/al-folio/assets/home/room-before.webp");
 
-  for (const slug of ["jointedit3d", "grow", "exemplar2vqa", "muse"]) {
+  for (const slug of ["jointedit3d", "grow", "exemplar2vqa", "tsha", "oshsplat", "muse"]) {
     await spotlight.locator(`label[for="pick-${slug}"]`).click();
     const project = spotlight.getByRole("article");
     await expect(project).toHaveCount(1);
     await expect(project.getByRole("link", { name: /View .* project/ })).toHaveAttribute("href", `/al-folio/projects/${slug}/`);
+    const controls = project.getByRole("group");
+    await expect(controls.getByRole("radio")).toHaveCount(3);
+    if (slug === "muse") break;
+    for (const step of [1, 2, 3]) {
+      await controls.locator(`label[for="${slug}-${step}"]`).click();
+      await expect(controls.getByRole("img")).toHaveCount(1);
+      await expect(controls.getByRole("img")).toHaveJSProperty("complete", true);
+      await expect(controls.getByRole("img")).not.toHaveJSProperty("naturalWidth", 0);
+      await expect(project.locator(".work-caption p span:visible")).toHaveId(`${slug}-${step}-text`);
+    }
   }
   await expect(scene.getByRole("radio", { name: "Before" })).toBeChecked();
+});
+
+test("featured research can play, pause and stop on a manual change", async ({ page }) => {
+  await preparePage(page);
+  await page.goto("/al-folio/");
+  const illustration = page.getByRole("group", { name: "MUSE illustration" });
+  await illustration.getByRole("button", { name: "Play" }).click();
+  await expect(illustration.getByRole("radio", { name: "Before" })).toBeChecked();
+  await illustration.getByRole("button", { name: "Pause" }).click();
+  await illustration.getByRole("button", { name: "Play" }).click();
+  await expect(illustration.getByRole("radio", { name: "Left side" })).toBeChecked({ timeout: 6000 });
+  await illustration.getByText("Before", { exact: true }).click();
+  await expect(illustration.getByRole("button", { name: "Play" })).toBeVisible();
+  await illustration.getByRole("button", { name: "Play" }).click();
+  await page.locator('label[for="pick-grow"]').click();
+  await page.locator('label[for="pick-muse"]').click();
+  await expect(illustration.getByRole("button", { name: "Play" })).toBeVisible();
+});
+
+test("publication demos open the corresponding illustration under the site base path", async ({ page }) => {
+  await preparePage(page, "dark");
+  await page.goto("/al-folio/publications/");
+  const demos = page.getByRole("link", { name: "Demo", exact: true });
+  await expect(demos).toHaveCount(6);
+  await page.locator("#yu2026tsha .demo-link").click();
+  await expect(page).toHaveURL(/\/al-folio\/#show-tsha$/);
+  await expect(page.getByRole("article", { name: "TSHA" })).toContainText("Major revision");
+  await page.locator("#xu2026muse .demo-link").click();
+  await expect(page.getByRole("article", { name: "MUSE" })).toBeInViewport();
 });
 
 test("publications Abs toggle opens and closes", async ({ page }) => {

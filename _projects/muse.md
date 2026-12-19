@@ -10,8 +10,10 @@ category: research
 
 **Accepted to ICLR 2027**
 
-**MUSE** studies controllable 3D scene authoring as incremental requirement satisfaction. Its memory-grounded multi-agent framework coordinates an Architect, Sculptor, and Inspector to refine scenes while preserving content outside the requested edit.
+“Add matching bedside lamps, but leave the desk alone.” The **Architect** turns that request into checks: a nightstand on each side, each lamp supported by its nightstand, and a protected desk area. The **Sculptor** edits one side at a time. The **Inspector** verifies each change before the next one begins.
+
+**MUSE** uses working memory to track completed and pending requirements, scene memory to carry spatial relationships across instructions, and skill memory to reuse familiar arrangements.
 
 The work also introduces **AuthorBench**, which evaluates requirement-level controllability and preservation-aware editing. Together, the framework and benchmark support the construction and assessment of controllable scene content for embodied AI environments.
 
-[Preprint PDF](https://arxiv.org/pdf/2606.14168) · [Publication details]({{ '/publications/' | relative_url }}#xu2026muse)
+[Interactive illustration]({{ '/' | relative_url }}#show-muse) · [Preprint PDF](https://arxiv.org/pdf/2606.14168) · [Publication details]({{ '/publications/' | relative_url }}#xu2026muse)

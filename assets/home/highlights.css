@@ -1,0 +1,30 @@
+:root {
+  --paper-highlight: #b52a3e;
+}
+
+html[data-theme="dark"] {
+  --paper-highlight: #ff9099;
+}
+
+.research-home .research-focus,
+.news .table strong,
+.publications ol.bibliography .periodical strong {
+  color: var(--paper-highlight);
+  font-weight: 700;
+}
+
+.publications ol.bibliography .author em {
+  font-weight: 650;
+}
+
+.publications ol.bibliography li .links a.btn.demo-link {
+  color: var(--paper-highlight);
+  border-color: currentColor;
+  font-weight: 600;
+}
+
+.publications ol.bibliography li .links a.btn.demo-link:hover {
+  color: var(--global-bg-color);
+  border-color: var(--paper-highlight);
+  background-color: var(--paper-highlight);
+}

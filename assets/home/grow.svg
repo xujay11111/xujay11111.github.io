@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" role="img" aria-labelledby="title description">
+  <title id="title">GROW — discounted rewards on an exploration island</title>
+  <desc id="description">An illustrative four-action trajectory. Reaching the flag earns a terminal reward of one. With a discount factor of 0.8 the action rewards are 0.512, 0.64, 0.8 and 1.0. Missing the flag earns zero for the trajectory and all four actions.</desc>
+  <style>
+    .credit-only, .miss-only { display: none; }
+    #plain:target ~ .scene .route-only,
+    #credit:target ~ .scene .route-only,
+    #miss:target ~ .scene .route-only,
+    #miss:target ~ .scene .success-only { display: none; }
+    #credit:target ~ .scene .credit-only,
+    #miss:target ~ .scene .miss-only { display: inline; }
+    .label {
+      font: 600 17px system-ui, sans-serif;
+      text-anchor: middle;
+      fill: #fff9eb;
+      stroke: #193b36;
+      stroke-width: 3.6;
+      stroke-linejoin: round;
+      paint-order: stroke fill;
+    }
+    .reward { fill: #c8f9b0; }
+    .zero { fill: #ffb19d; }
+    .trail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <linearGradient id="grassland" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#aecb88"/>
+      <stop offset=".48" stop-color="#85ad79"/>
+      <stop offset="1" stop-color="#547f65"/>
+    </linearGradient>
+    <linearGradient id="cliff-left" x2=".2" y2="1">
+      <stop stop-color="#c6ab83"/>
+      <stop offset=".43" stop-color="#9b896e"/>
+      <stop offset="1" stop-color="#53666a"/>
+    </linearGradient>
+    <linearGradient id="cliff-right" x2=".1" y2="1">
+      <stop stop-color="#8a9475"/>
+      <stop offset=".45" stop-color="#6c7667"/>
+      <stop offset="1" stop-color="#3b5355"/>
+    </linearGradient>
+    <linearGradient id="path-sand" x2="0" y2="1">
+      <stop stop-color="#f2d8a2"/>
+      <stop offset="1" stop-color="#c9ae85"/>
+    </linearGradient>
+    <linearGradient id="rock-lit" x2=".9" y2="1">
+      <stop stop-color="#d6e1dc"/>
+      <stop offset=".53" stop-color="#9eb7bd"/>
+      <stop offset="1" stop-color="#6c8d98"/>
+    </linearGradient>
+    <linearGradient id="rock-shade" x2=".4" y2="1">
+      <stop stop-color="#8ca8c2"/>
+      <stop offset="1" stop-color="#4a666d"/>
+    </linearGradient>
+    <linearGradient id="foliage-lit" x1=".18" y1="0" x2=".82" y2="1">
+      <stop stop-color="#e1e9a1"/>
+      <stop offset=".45" stop-color="#93b878"/>
+      <stop offset="1" stop-color="#518568"/>
+    </linearGradient>
+    <linearGradient id="foliage-dark" x2=".7" y2="1">
+      <stop stop-color="#7ca678"/>
+      <stop offset="1" stop-color="#315c52"/>
+    </linearGradient>
+    <linearGradient id="column-lit" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#d5f8af"/>
+      <stop offset="1" stop-color="#77b687"/>
+    </linearGradient>
+    <linearGradient id="column-shade" x2="0" y2="1">
+      <stop stop-color="#8bc99a"/>
+      <stop offset="1" stop-color="#3e786b"/>
+    </linearGradient>
+    <linearGradient id="flag-cloth" x2="1" y2=".7">
+      <stop stop-color="#fff1b9"/>
+      <stop offset=".55" stop-color="#e9be6c"/>
+      <stop offset="1" stop-color="#cc9850"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#183a35" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#183a35" stop-opacity="0"/>
+    </radialGradient>
+    <path id="land-outline" d="M243 42.25 360 98.5 347 104.75 425 142.25 334 186 321 179.75 243 217.25 217 204.75 191 217.25 87 167.25 100 161 35 129.75 152 73.5 165 79.75Z"/>
+    <clipPath id="land-clip">
+      <use href="#land-outline"/>
+    </clipPath>
+    <pattern id="tiles" width="1" height="1" patternUnits="userSpaceOnUse">
+      <path d="M0 1V0H1" fill="none" stroke="#e8edb2" stroke-opacity=".33" stroke-width=".035"/>
+    </pattern>
+    <g id="sprig" fill="none" stroke-linecap="round" stroke-width="1.4">
+      <path d="M0 0Q-1-5-5-7M0 0Q0-7 2-10M0 0Q3-5 7-6" stroke="#416e57"/>
+      <path d="M-1-2Q-3-6-5-7M1-2 2-10" stroke="#cae19a"/>
+    </g>
+    <g id="stone">
+      <ellipse cx="3" cy="1" rx="12" ry="5" fill="url(#shadow)"/>
+      <path d="M-8-2-5-10 3-13 10-7 10-1 2 3Z" fill="url(#rock-lit)"/>
+      <path d="M3-13 10-7 10-1 2 3 2-5Z" fill="url(#rock-shade)"/>
+      <path d="M-8-2-5-10 3-13 2-5Z" fill="#c2d2cb"/>
+    </g>
+    <g id="tree">
+      <ellipse cx="8" cy="1" rx="30" ry="9" fill="url(#shadow)"/>
+      <path d="M-4-3V-29L3-32 6-29 6-3 1 1Z" fill="#906e50"/>
+      <path d="M1 1V-29L6-32 6-3Z" fill="#604e3e"/>
+      <path d="M-10-8-22-16-19-28-11-34 13-32 24-21 21-12 5-7Z" fill="url(#foliage-dark)"/>
+      <path d="M-22-16-19-28-9-34 3-28 5-7-10-8Z" fill="url(#foliage-lit)"/>
+      <path d="M-17-26-22-36-15-48-2-58 13-50 23-37 16-25 2-20Z" fill="url(#foliage-dark)"/>
+      <path d="M-2-58-15-48-22-36-17-26 2-20 1-40Z" fill="url(#foliage-lit)"/>
+      <path d="M-2-58 1-40 13-50Z" fill="#b5d092"/>
+      <path d="M-15-48-22-36-8-31 1-40Z" fill="#a9c989" opacity=".75"/>
+      <path d="M2-20 1-40 13-35 23-37 16-25Z" fill="#42735b" opacity=".65"/>
+      <path d="M-17-26-10-22 2-20M-10-8 5-7 21-12" fill="none" stroke="#d2e5a2" stroke-opacity=".43" stroke-width=".9"/>
+    </g>
+    <g id="waymark">
+      <ellipse cx="4" cy="4" rx="19" ry="8" fill="url(#shadow)"/>
+      <path d="M-13-3 0 3 13-3V3L0 9-13 3Z" fill="#667c70"/>
+      <path d="M0 3 13-3V3L0 9Z" fill="#3d6158"/>
+      <path d="M-13-3 0-9 13-3 0 3Z" fill="#e4e7bf" stroke="#f7f0d7" stroke-width=".8"/>
+    </g>
+    <g id="marker">
+      <use href="#waymark"/>
+      <path d="M-2-4V-18H2V-4Z" fill="#f6dfb3"/>
+      <path d="M-11-28 9-28 12-25V-11L-8-11-11-14Z" fill="#345c50"/>
+      <path d="M-11-28H9V-13H-11Z" fill="#c8f9b0" stroke="#e5ffd4" stroke-width="1"/>
+    </g>
+    <g id="zero-marker">
+      <use href="#waymark"/>
+      <path d="M-11-5 0-10 11-5 0 0Z" fill="#ff927a" stroke="#ffe1c6" stroke-width="1"/>
+    </g>
+    <g id="column-cap">
+      <path d="M-11 0 0-5.5 11 0 0 5.5Z" fill="#e0ffc5" stroke="#f2ffd9" stroke-width=".9"/>
+      <path d="M-6 0 0-3 6 0 0 3Z" fill="#fff9eb" opacity=".48"/>
+    </g>
+    <path id="common-trail" d="M57 133C77 131 91 154 116 150S166 126 192 137 237 170 267 160"/>
+    <path id="goal-trail" d="M267 160C299 149 323 119 361 137"/>
+    <path id="miss-trail" d="M267 160C294 151 306 178 339 169"/>
+    <g id="arrow">
+      <path d="M-4-4 3 0-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <g id="plain"/>
+  <g id="route"/>
+  <g id="credit"/>
+  <g id="miss"/>
+  <g class="scene">
+    <ellipse cx="234" cy="214" rx="191" ry="30" fill="url(#shadow)"/>
+    <path d="M35 129.75 100 161 87 167.25 191 217.25 217 204.75 243 217.25 321 179.75 334 186 425 142.25V166.25L334 210 321 203.75 243 241.25 217 228.75 191 241.25 87 191.25 100 185 35 153.75Z" fill="#455e5c"/>
+    <path d="M35 129.75 100 161V183L35 151.75ZM87 167.25 191 217.25V239.25L87 189.25ZM217 204.75 243 217.25V239.25L217 226.75ZM321 179.75 334 186V208L321 201.75Z" fill="url(#cliff-left)"/>
+    <path d="M100 161 87 167.25V189.25L100 183ZM191 217.25 217 204.75V226.75L191 239.25ZM243 217.25 321 179.75V201.75L243 239.25ZM334 186 425 142.25V164.25L334 208Z" fill="url(#cliff-right)"/>
+    <path d="M35 139 55 149 67 150 83 160 98 167M87 177 110 186 131 199 147 202 169 215 191 226M191 226 206 218 217 214 243 227 265 216 276 214 301 196 321 190M334 195 356 185 369 184 385 171 405 165 425 152" fill="none" stroke="#d1bea0" stroke-opacity=".39" stroke-width="1.4"/>
+    <path d="M61 142.3V164.3M139 192.25V214.25M165 204.75V226.75M269 204.75V226.75M295 192.25V214.25M360 173.5V195.5M386 161V183" fill="none" stroke="#425f57" stroke-opacity=".48"/>
+    <use href="#land-outline" fill="url(#grassland)" stroke="#d1df9c" stroke-width="1.25" stroke-linejoin="round"/>
+    <g clip-path="url(#land-clip)">
+      <g transform="matrix(26 12.5 -26 12.5 230 36)">
+        <path d="M0 0H2V2H0ZM4 1H5V3H4ZM6 2H8V3H6ZM1 5H2V6H1ZM3 6H4V8H3Z" fill="#c2d291" opacity=".22"/>
+        <path d="M2 3H3V5H2ZM6 5H7V7H6ZM0 6H1V8H0ZM4 7H5V8H4Z" fill="#317460" opacity=".15"/>
+        <rect width="8" height="8" fill="url(#tiles)"/>
+      </g>
+      <path d="M35 130 100 161 87 167 191 217 217 205 243 217 321 180 334 186 425 142" fill="none" stroke="#d1df9c" stroke-width="4" stroke-opacity=".6"/>
+    </g>
+
+    <ellipse cx="240" cy="92" rx="79" ry="24" fill="url(#shadow)"/>
+    <path d="M185 86 199 61 220 45 231 22 249 34 262 21 280 43 298 76 272 94 235 102 207 97Z" fill="url(#rock-shade)"/>
+    <path d="M262 21 245 57 257 80 272 94 298 76 280 43Z" fill="#77999e"/>
+    <path d="M262 21 280 43 266 38 257 49 245 57Z" fill="#d2ddcc"/>
+    <path d="M185 86 199 61 208 58 231 10 246 35 249 52 266 73 252 94 227 108 207 97Z" fill="url(#rock-lit)"/>
+    <path d="M231 10 246 35 249 52 266 73 252 94 227 108 239 77 226 60 232 41Z" fill="url(#rock-shade)"/>
+    <path d="M231 10 208 58 225 47 232 41 246 35Z" fill="#e1e5d1"/>
+    <path d="M199 61 208 58 225 47 216 69 227 108 207 97 211 80Z" fill="#a5b8b0"/>
+    <path d="M226 60 239 77 227 108 216 69Z" fill="#cad5c8" opacity=".6"/>
+    <path d="M185 86 211 80 207 97ZM249 52 248 71 266 73ZM239 77 252 94 227 108Z" fill="#587e83" opacity=".67"/>
+    <path d="M209 58 216 69 211 80M246 35 232 41 226 60M249 52 248 71 258 82M280 43 275 61 286 70" fill="none" stroke="#eef0dc" stroke-opacity=".53" stroke-width="1.2" stroke-linejoin="round"/>
+    <use href="#stone" transform="translate(177 103) scale(.8)"/>
+    <use href="#stone" transform="translate(281 104) scale(.62)"/>
+    <use href="#stone" transform="translate(302 91) scale(.5)"/>
+
+    <path d="M301 95 314 89 330 96 338 105 326 115 305 113 291 104Z" fill="#c3ce94" stroke="#d3dd9f" stroke-width="2"/>
+    <path d="M302 97 314 92 328 98 334 105 325 112 306 110 296 104Z" fill="#659c9d"/>
+    <path d="M302 97 314 92 328 98 318 98 306 103 296 104Z" fill="#b6d7ca"/>
+    <path d="M306 104 318 99 326 103M314 108 323 105" stroke="#daeee0" stroke-opacity=".7" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <use href="#tree" transform="translate(143 111) scale(.9)"/>
+    <use href="#tree" transform="translate(112 117) scale(.61)"/>
+    <use href="#tree" transform="translate(341 111) scale(.73)"/>
+    <use href="#tree" transform="translate(318 91) scale(.48)"/>
+    <g opacity=".91">
+      <use href="#sprig" transform="translate(74 141) scale(.65)"/>
+      <use href="#sprig" transform="translate(158 126) scale(.65)"/>
+      <use href="#sprig" transform="translate(247 119) scale(.85)"/>
+      <use href="#sprig" transform="translate(298 129) scale(.65)"/>
+      <use href="#sprig" transform="translate(395 140) scale(.65)"/>
+      <use href="#sprig" transform="translate(209 189) scale(.85)"/>
+      <use href="#sprig" transform="translate(182 196) scale(.6)"/>
+      <use href="#sprig" transform="translate(291 185) scale(.7)"/>
+    </g>
+
+    <g class="trail" stroke="#426f58" stroke-opacity=".48" stroke-width="18">
+      <use href="#common-trail"/>
+      <use href="#goal-trail"/>
+    </g>
+    <g class="trail" stroke="url(#path-sand)" stroke-width="14">
+      <use href="#common-trail"/>
+      <use href="#goal-trail"/>
+    </g>
+    <g class="trail success-only" stroke="#f0f9cb" stroke-width="6">
+      <use href="#common-trail"/>
+      <use href="#goal-trail"/>
+      <g stroke="#8bd994" stroke-width="3">
+        <use href="#common-trail"/>
+        <use href="#goal-trail"/>
+      </g>
+    </g>
+    <g class="trail miss-only">
+      <g stroke="#6f5851" stroke-width="8">
+        <use href="#common-trail"/>
+        <use href="#miss-trail"/>
+      </g>
+      <g stroke="#ff927a" stroke-width="4.5">
+        <use href="#common-trail"/>
+        <use href="#miss-trail"/>
+      </g>
+    </g>
+    <g class="success-only" color="#285f50">
+      <use href="#arrow" transform="translate(84 142) rotate(29)"/>
+      <use href="#arrow" transform="translate(155 139) rotate(-19)"/>
+      <use href="#arrow" transform="translate(228 155) rotate(23)"/>
+      <use href="#arrow" transform="translate(313 139) rotate(-24)"/>
+    </g>
+    <g class="miss-only" color="#843e3b">
+      <use href="#arrow" transform="translate(84 142) rotate(29)"/>
+      <use href="#arrow" transform="translate(155 139) rotate(-19)"/>
+      <use href="#arrow" transform="translate(228 155) rotate(23)"/>
+      <use href="#arrow" transform="translate(302 166) rotate(22)"/>
+    </g>
+    <ellipse cx="57" cy="133" rx="8" ry="5" fill="#fff9eb" stroke="#426f58" stroke-width="2"/>
+    <ellipse cx="57" cy="133" rx="3" ry="2" fill="#426f58"/>
+
+    <use href="#stone" transform="translate(136 180) scale(.67)"/>
+    <use href="#tree" transform="translate(168 192) scale(.46)"/>
+    <use href="#stone" transform="translate(251 203) scale(.72)"/>
+    <use href="#stone" transform="translate(312 188) scale(.45)"/>
+    <g transform="translate(377 137)">
+      <ellipse cx="4" cy="3" rx="21" ry="9" fill="url(#shadow)"/>
+      <path d="M-17-2 0 6 17-2V3L0 11-17 3Z" fill="#9b906d"/>
+      <path d="M0 6 17-2V3L0 11Z" fill="#6c7667"/>
+      <path d="M-17-2 0-10 17-2 0 6Z" fill="#e4d6a6" stroke="#f5eac6" stroke-width="1"/>
+      <path d="M0-3V-62" stroke="#675d48" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-1-3V-62" stroke="#fff1d0" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M0-60C12-67 23-51 36-57L28-44 36-34C22-29 12-44 0-37Z" fill="url(#flag-cloth)" stroke="#f6dc9c" stroke-width=".85" stroke-linejoin="round"/>
+      <path d="M0-60C9-61 8-43 0-37M16-56C19-50 19-42 16-39" fill="none" stroke="#fff1b9" stroke-opacity=".65" stroke-width="1"/>
+      <circle cx="0" cy="-64" r="3.4" fill="#fff9eb"/>
+    </g>
+
+    <g class="route-only">
+      <use href="#marker" transform="translate(116 150)"/>
+      <use href="#marker" transform="translate(192 137)"/>
+      <use href="#marker" transform="translate(267 160)"/>
+      <use href="#marker" transform="translate(361 137)"/>
+      <g font-family="system-ui, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#244c42">
+        <text x="115" y="135">1</text>
+        <text x="191" y="122">2</text>
+        <text x="266" y="145">3</text>
+        <text x="360" y="122">4</text>
+      </g>
+      <text class="label reward" x="395" y="59">R = +1</text>
+    </g>
+
+    <g class="credit-only">
+      <text class="label" x="70" y="35">γ = 0.8</text>
+      <g transform="translate(116 150)">
+        <use href="#waymark"/>
+        <path d="M-11-3 0 2.5V-30.268L-11-35.768Z" fill="url(#column-lit)"/>
+        <path d="M0 2.5 11-3V-35.768L0-30.268Z" fill="url(#column-shade)"/>
+        <use href="#column-cap" y="-35.768"/>
+        <text class="label reward" y="-48">r₁=0.512</text>
+      </g>
+      <g transform="translate(192 137)">
+        <use href="#waymark"/>
+        <path d="M-11-3 0 2.5V-38.46L-11-43.96Z" fill="url(#column-lit)"/>
+        <path d="M0 2.5 11-3V-43.96L0-38.46Z" fill="url(#column-shade)"/>
+        <use href="#column-cap" y="-43.96"/>
+        <text class="label reward" y="-56">r₂=0.64</text>
+      </g>
+      <g transform="translate(267 160)">
+        <use href="#waymark"/>
+        <path d="M-11-3 0 2.5V-48.7L-11-54.2Z" fill="url(#column-lit)"/>
+        <path d="M0 2.5 11-3V-54.2L0-48.7Z" fill="url(#column-shade)"/>
+        <use href="#column-cap" y="-54.2"/>
+        <text class="label reward" y="-66">r₃=0.8</text>
+      </g>
+      <g transform="translate(361 137)">
+        <use href="#waymark"/>
+        <path d="M-11-3 0 2.5V-61.5L-11-67Z" fill="url(#column-lit)"/>
+        <path d="M0 2.5 11-3V-67L0-61.5Z" fill="url(#column-shade)"/>
+        <use href="#column-cap" y="-67"/>
+        <text class="label reward" y="-79">r₄=1.0</text>
+      </g>
+    </g>
+
+    <g class="miss-only">
+      <use href="#zero-marker" transform="translate(116 150)"/>
+      <use href="#zero-marker" transform="translate(192 137)"/>
+      <use href="#zero-marker" transform="translate(267 160)"/>
+      <use href="#zero-marker" transform="translate(339 169)"/>
+      <g class="label zero">
+        <text x="116" y="130">r₁=0</text>
+        <text x="192" y="117">r₂=0</text>
+        <text x="267" y="140">r₃=0</text>
+        <text x="339" y="149">r₄=0</text>
+      </g>
+      <path d="M334 165 344 173M344 165 334 173" stroke="#8a443e" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M346 177 365 194H375" fill="none" stroke="#ff927a" stroke-width="1.5" stroke-linecap="round"/>
+      <text class="label zero" x="401" y="200">R = 0</text>
+    </g>
+  </g>
+</svg>

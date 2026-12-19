@@ -1,0 +1,107 @@
+- slug: muse
+  citation: xu2026muse
+  topic: 3D authoring
+  venue: ICLR 2027
+  steps:
+    - label: Before
+      image: room-before.webp
+      alt: A bedroom with an empty space on either side of the bed.
+      caption: “Add a nightstand and lamp on each side of the bed. Keep the desk unchanged.”
+    - label: Left side
+      image: room-left.webp
+      alt: The left nightstand supports a lamp. The right side is still empty.
+      caption: The Inspector checks the left lamp and its support. Memory now marks that pair as complete.
+    - label: After
+      image: room-after.webp
+      alt: Two matching nightstands and lamps flank the bed. The desk is untouched.
+      caption: MUSE adds matching nightstands and lamps one side at a time, keeping the desk unchanged.
+
+- slug: jointedit3d
+  citation: zhu2026jointedit3d
+  topic: Multi-view editing
+  venue: ICLR 2027
+  steps:
+    - label: Source
+      image: joint-source.webp
+      alt: A caramel armchair in a living room, between a lamp and a plant.
+      caption: Start with a video of a furnished room. How can we replace the armchair in every view?
+    - label: Reference
+      image: joint-edit.webp
+      alt: A teal two-seat sofa replaces the armchair in the reference frame.
+      caption: Edit just one frame. The wider sofa changes both the appearance and the shape of the seat.
+    - label: New view
+      image: joint-view.webp
+      alt: The same sofa from a second angle, with the table, lamp and window in their original positions.
+      caption: JointEdit3D predicts color and geometry together. SceneAnchor uses the source video to preserve the room.
+
+- slug: grow
+  citation: wu2027grow
+  topic: Agent learning
+  venue: ICLR 2027
+  steps:
+    - label: Route
+      image: grow.svg#route
+      alt: Four actions take an agent to a flag, earning one terminal reward.
+      caption: An agent reaches the flag in four moves. How should it share the final reward across those decisions?
+    - label: Credit
+      image: grow.svg#credit
+      alt: With a discount of 0.8, step rewards are 0.512, 0.64, 0.8 and 1.
+      caption: GROW trains on individual decisions. Here, each step back from the goal multiplies the reward by 0.8.
+    - label: Miss
+      image: grow.svg#miss
+      alt: The last move misses the flag. All four discounted rewards are zero.
+      caption: A missed goal gives every step zero reward. GROW compares steps across attempts at the same task.
+
+- slug: exemplar2vqa
+  citation: ying2026exemplar2vqa
+  topic: Spatial reasoning
+  venue: NeurIPS 2026
+  steps:
+    - label: Ask
+      image: exemplar.svg#ask
+      alt: A cup sits between a stack of books and a potted plant.
+      caption: “Which is closer to the cup, the books or the plant?” Agents turn this example into a reusable program.
+    - label: Measure
+      image: exemplar.svg#measure
+      alt: The books are 34 cm from the cup and the plant is 65 cm away.
+      caption: The program measures distances between centers on the tabletop. The books are closer, at 34 cm.
+    - label: Move cup
+      image: exemplar.svg#move
+      alt: The cup moves. The books are now 65 cm away and the plant is 34 cm away.
+      caption: Move the cup and run the same program again. The correct answer changes to the plant.
+
+- slug: tsha
+  citation: yu2026tsha
+  topic: Indoor safety
+  venue: TIP · Major revision
+  steps:
+    - label: Inspect
+      image: tsha.svg#inspect
+      alt: A kitchen with a wet patch on the floor and a cloth beside a lit burner.
+      caption: Can you spot two risks in this kitchen? TSHA asks models to explain hazards using visible evidence.
+    - label: Floor
+      image: tsha.svg#slip
+      alt: A puddle in the walking path is highlighted.
+      caption: Water pools in the walkway by the sink. Someone crossing the kitchen could slip.
+    - label: Stove
+      image: tsha.svg#heat
+      alt: A folded dishcloth next to the flame is highlighted.
+      caption: A cloth lies beside an open flame. It could catch fire, but there is no evidence that it is burning yet.
+
+- slug: oshsplat
+  citation: xu2025oshsplat
+  topic: 3D language fields
+  venue: The Visual Computer · 2025
+  steps:
+    - label: Desk
+      image: query-desk.webp
+      alt: The desk is selected in a 3D workspace, excluding the objects on it.
+      caption: Search a 3D scene for “desk”. OSH-Splat fits a boundary in feature space for this specific query.
+    - label: Chair
+      image: query-chair.webp
+      alt: The whole chair is selected, including its seat, legs and back.
+      caption: Change the query to “chair”. The same scene now highlights the whole chair, from its legs to its back.
+    - label: Cushion
+      image: query-seat.webp
+      alt: Only the chair’s seat cushion is selected.
+      caption: Ask for the “seat cushion” instead. Part-level features separate the cushion from the rest of the chair.

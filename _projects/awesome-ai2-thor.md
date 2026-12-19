@@ -3,7 +3,7 @@ layout: page
 title: awesome-ai2-thor
 permalink: /projects/awesome-ai2-thor/
 description: curated resources for AI2-THOR and embodied AI research
-importance: 6
+importance: 7
 category: research
 ---
 

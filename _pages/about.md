@@ -4,26 +4,14 @@ title: about
 permalink: /
 # Avatar source: AniList character image for Kiyotaka Ayanokouji, https://anilist.co/character/123212
 avatar: ayanokoji_avatar.png
-featured:
-  - path: /projects/muse/
-    topic: 3D scene authoring
-    venue: ICLR 2027
-    illustration: true
-  - path: /projects/jointedit3d/
-    topic: Multi-view editing
-    venue: ICLR 2027
-  - path: /projects/grow/
-    topic: Vision-language agents
-    venue: ICLR 2027
-  - path: /projects/exemplar2vqa/
-    topic: Spatial reasoning
-    venue: NeurIPS 2026
 announcements:
   scrollable: false
   limit: 4
 ---
 
 <link rel="stylesheet" href="{{ '/assets/home/home.css' | relative_url | bust_file_cache }}">
+<link rel="stylesheet" href="{{ '/assets/home/highlights.css' | relative_url | bust_file_cache }}">
+<script defer src="{{ '/assets/home/demos.js' | relative_url | bust_file_cache }}" data-home="{{ '/' | relative_url }}" data-papers="{% for demo in site.data.demos %}{{ demo.citation }}:{{ demo.slug }} {% endfor %}"></script>
 
 <div class="research-home">
   <section class="spotlight" aria-label="Featured research">
@@ -44,34 +32,34 @@ announcements:
         <a href="{{ '/cv/' | relative_url }}"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> CV</a>
       </nav>
     </div>
-    {% for item in page.featured %}
-      {% assign project = site.projects | where: 'url', item.path | first %}
+    {% for item in site.data.demos %}
+      {% assign project = site.projects | where: 'slug', item.slug | first %}
       <input class="sr-only work-choice" type="radio" name="featured-work" id="pick-{{ project.slug }}" aria-controls="show-{{ project.slug }}" {% if forloop.first %}checked{% endif %}>
       <label class="work-label" for="pick-{{ project.slug }}">
         <span class="work-number" aria-hidden="true">0{{ forloop.index }}</span>
         <span>{{ project.title }}<small>{{ item.topic }}</small></span>
       </label>
-      <article class="work-panel" id="show-{{ project.slug }}" aria-label="{{ project.title }}">
-        <div class="work-meta"><span>{{ item.topic }}</span><span>{{ item.venue }}</span></div>
-        {% if item.illustration %}
-          <div class="scene" role="group" aria-label="Illustrated scene edit">
-            <span>Illustration</span>
-            <input class="sr-only" type="radio" name="scene" id="before-edit">
-            <label for="before-edit">Before</label>
-            <img src="{{ '/assets/home/room-before.webp' | relative_url }}" width="830" height="684" alt="A bedroom with a desk, a bed and no nightstands">
-            <input class="sr-only" type="radio" name="scene" id="after-edit" checked>
-            <label for="after-edit">After</label>
-            <img src="{{ '/assets/home/room-after.webp' | relative_url }}" width="830" height="684" fetchpriority="high" alt="Two bedside tables and lamps added, with the desk unchanged">
-          </div>
-        {% else %}
-          <a class="method-figure" href="{{ project.img | relative_url }}" aria-label="View full-size {{ project.title }} method figure">
-            <img src="{{ project.img | relative_url }}" alt="{{ project.title }} method overview" loading="lazy">
-          </a>
-        {% endif %}
+      <article class="work-panel" id="show-{{ project.slug }}" aria-label="{{ project.title }}" tabindex="-1">
+        <div class="work-meta"><span>Illustration</span><span>{{ item.venue }}</span></div>
+        <div class="scene" role="group" aria-label="{{ project.title }} illustration">
+          <button class="play-scene" type="button" hidden>Play</button>
+          {% for step in item.steps %}
+            {% assign step_id = item.slug | append: '-' | append: forloop.index %}
+            {% assign initial = forloop.first %}
+            {% if item.slug == 'muse' %}{% assign initial = forloop.last %}{% endif %}
+            <input class="sr-only" type="radio" name="scene-{{ item.slug }}" id="{{ step_id }}" aria-describedby="{{ step_id }}-text" {% if initial %}checked{% endif %}>
+            <label for="{{ step_id }}">{{ step.label }}</label>
+            <img src="{{ step.image | prepend: '/assets/home/' | relative_url }}" alt="{{ step.alt | escape }}" {% if item.slug != 'muse' %}loading="lazy"{% elsif initial %}fetchpriority="high"{% endif %}>
+          {% endfor %}
+          {% if item.slug == 'jointedit3d' %}<span class="camera-turn" aria-hidden="true"></span>{% endif %}
+          {% if item.slug == 'exemplar2vqa' %}<span class="cup-slide" aria-hidden="true"></span>{% endif %}
+          {% if item.slug == 'muse' %}<span class="lamps" aria-hidden="true"></span>{% endif %}
+        </div>
         <div class="work-caption">
           <h2>{{ project.title }}</h2>
-          <a href="{{ project.url | relative_url }}" aria-label="View {{ project.title }} project">View project <span aria-hidden="true">↗</span></a>
-          <p>{% if item.illustration %}“Add matching nightstands and lamps on both sides of the bed. Keep the desk unchanged.”{% else %}{{ project.description }}{% endif %}</p>
+          <a href="{{ project.img | relative_url }}" aria-label="View full-size {{ project.title }} method figure">Figure</a>
+          <a href="{{ project.url | relative_url }}" aria-label="View {{ project.title }} project">Project <span aria-hidden="true">↗</span></a>
+          <p aria-live="polite">{% for step in item.steps %}<span id="{{ item.slug }}-{{ forloop.index }}-text">{{ step.caption | escape }}</span>{% endfor %}</p>
         </div>
       </article>
     {% endfor %}
@@ -80,7 +68,7 @@ announcements:
   <section class="home-section" id="about">
     <h2>About me</h2>
     <p>I’m a Ph.D. student at <strong>East China Normal University</strong>, advised by <a href="https://tanxincs.github.io/">Prof. Xin Tan</a> in the <a href="https://dmcv-ecnu.github.io/">DMCV Lab</a>. I’m also a research intern at the Safe and Trustworthy AI Center, <a href="https://www.shlab.org.cn/">Shanghai AI Laboratory</a>. I received my B.Sc. in Computer Science and Technology from Chongqing University in 2026.</p>
-    <p>My research focuses on <strong>data generation for embodied AI</strong>. I use simulation to generate spatial questions and answers, design benchmarks for physical reasoning, and study how agents learn from individual decisions in open worlds. I also curate <a href="{{ '/projects/awesome-ai2-thor/' | relative_url }}">awesome-ai2-thor</a>.</p>
+    <p>My research focuses on <strong class="research-focus">data generation for embodied AI</strong>. I use simulation to generate spatial questions and answers, design benchmarks for physical reasoning, and study how agents learn from individual decisions in open worlds. I also curate <a href="{{ '/projects/awesome-ai2-thor/' | relative_url }}">awesome-ai2-thor</a>.</p>
   </section>
 
   <section class="home-section" id="news">

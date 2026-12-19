@@ -12,6 +12,8 @@ category: research
 
 **TSHA** benchmarks vision-language models on trustworthy indoor safety hazard assessment. Its question-answer data spans images, videos, and panoramas, covering 12 parent hazard groups and 64 fine-grained hazard types.
 
-The benchmark examines whether models can identify and assess risks in indoor environments. It complements scene and data generation by providing safety-oriented tasks for evaluating models that interpret the physical world.
+The benchmark includes 66,668 validated QA pairs. Yes/no questions test whether a hazard is present, multiple-choice questions test discrimination between alternatives, and open-ended questions ask for visible evidence and possible consequences.
+
+In the [kitchen illustration]({{ '/' | relative_url }}#show-tsha), a puddle creates a slipping risk and a cloth next to a lit burner could catch fire. The distinction matters: the cloth is near a flame, but the image does not show it burning.
 
 [Paper](https://arxiv.org/abs/2603.29759) · [Publication details]({{ '/publications/' | relative_url }}#yu2026tsha)

@@ -12,7 +12,9 @@ category: research
 
 **Exemplar2VQA** generates spatial visual question-answer data in simulated 3D environments. Collaborative agents turn QA exemplars into executable programs, using geometric utilities and simulator feedback to compute grounded answers.
 
-The public implementation contains two connected tracks: camera generation for collecting observations and object metadata, followed by QA generation for producing questions and programmatically computed answers. The resulting synthetic data supports training and evaluation of spatial understanding in vision-language models.
+The camera generation track collects observations and object metadata. The QA generation track turns a sample question into a program, checks its logic, and runs it on different scenes.
+
+In the [tabletop illustration]({{ '/' | relative_url }}#show-exemplar2vqa), the question is “Which is closer to the cup?” The cup starts 34 cm from the books and 65 cm from the plant, measured between centers on the tabletop. Moving the cup reverses those distances. The same calculation now produces a different answer, without asking a language model to estimate distances from pixels.
 
 [Paper](https://arxiv.org/abs/2609.37655) · [Code](https://github.com/yingjiayu12/Exemplar2VQA) · [Publication details]({{ '/publications/' | relative_url }}#ying2026exemplar2vqa)
 
