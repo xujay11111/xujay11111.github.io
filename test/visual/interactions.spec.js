@@ -1,6 +1,24 @@
 const { test, expect } = require("@playwright/test");
 const { preparePage, stabilizeVisuals } = require("./helpers");
 
+test("featured research switches projects and compares the illustrated scene", async ({ page }) => {
+  await preparePage(page);
+  await page.goto("/al-folio/");
+  const spotlight = page.getByRole("region", { name: "Featured research" });
+  const scene = spotlight.getByRole("group", { name: "Illustrated scene edit" });
+  await expect(scene.getByRole("img")).toHaveAttribute("src", "/al-folio/assets/home/room-after.webp");
+  await scene.getByText("Before", { exact: true }).click();
+  await expect(scene.getByRole("img")).toHaveAttribute("src", "/al-folio/assets/home/room-before.webp");
+
+  for (const slug of ["jointedit3d", "grow", "exemplar2vqa", "muse"]) {
+    await spotlight.locator(`label[for="pick-${slug}"]`).click();
+    const project = spotlight.getByRole("article");
+    await expect(project).toHaveCount(1);
+    await expect(project.getByRole("link", { name: /View .* project/ })).toHaveAttribute("href", `/al-folio/projects/${slug}/`);
+  }
+  await expect(scene.getByRole("radio", { name: "Before" })).toBeChecked();
+});
+
 test("publications Abs toggle opens and closes", async ({ page }) => {
   await preparePage(page, "light");
   await page.goto("/al-folio/publications/", { waitUntil: "networkidle" });
